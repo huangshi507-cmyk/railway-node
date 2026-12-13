@@ -1,0 +1,1 @@
+{"dependencies":{"ws":"^8.18.0"},"description":"VLESS over WebSocket node with subscription endpoint","engines":{"node":">=18"},"main":"index.js","name":"railway-node","scripts":{"start":"node index.js"},"version":"1.0.0"}
