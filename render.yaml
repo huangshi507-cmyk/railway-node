@@ -1,0 +1,22 @@
+# Render Blueprint: VLESS over WS node (free web service, Docker, Singapore).
+# Deploy: Render Dashboard -> New -> Blueprint -> pick the repo containing
+# node-server.js + Dockerfile + this file, then set UUID when prompted.
+# Notes: free instances sleep after 15 min without inbound HTTP/WS messages
+# (cold start ~1 min); 750 free instance-hours/workspace/month; Hobby
+# workspace includes 5 GB bandwidth/month, no payment method = free
+# services suspended for the rest of the month once bandwidth is used up.
+# TLS is terminated by Render; clients use wss://<service>.onrender.com/ws:443.
+services:
+  - type: web
+    name: zhaoxi-sg-01
+    runtime: docker
+    region: singapore
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /healthz
+    autoDeploy: false
+    envVars:
+      - key: UUID
+        sync: false # prompted at deploy time; never commit the real value
+      - key: WS_PATH
+        value: /ws
